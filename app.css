@@ -221,3 +221,20 @@ table.pt.fixed{table-layout:fixed}
   a{text-decoration:none;color:inherit}
   .kpi .kv{font-size:17px}
 }
+
+/* ---------- narrow phones: keep the report inside the screen ---------- */
+@media (max-width:560px){
+  .paper{padding:15px 12px 18px}
+  .ph .pinst{font-size:17px}
+  table.pt{font-size:11.5px}
+  table.pt th,table.pt td{padding:6px 5px}
+  table.pt th.num,table.pt td.num{white-space:normal;word-break:break-word}
+  .said{font-size:13.5px}
+  .kpis{gap:8px}
+  .kpi{padding:9px 10px}
+  .kpi .kv{font-size:16px}
+  .kpi .kv.topname{font-size:13px}
+  .map{font-size:11px}
+  .note{font-size:11.5px;padding:10px 11px}
+  .pfoot{flex-direction:column;gap:4px}
+}

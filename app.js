@@ -684,6 +684,20 @@
     if (/[?&]lang=en/.test(q)) applyLang('en');
     else if (/[?&]lang=ar/.test(q)) applyLang('ar');
     if (/[?&]demo=1/.test(q)) runDemo();
+    if (/[?&]debug=1/.test(q)) {
+      setTimeout(function () {
+        var w = document.documentElement.clientWidth, out = [];
+        Array.prototype.forEach.call(document.querySelectorAll('*'), function (n) {
+          var r = n.getBoundingClientRect();
+          if (r.width > w + 1 || r.right > w + 1 || r.left < -1) {
+            out.push((n.tagName + '.' + (n.className || '')).slice(0, 60) + ' w=' + Math.round(r.width) + ' L=' + Math.round(r.left) + ' R=' + Math.round(r.right));
+          }
+        });
+        var pre = document.createElement('pre'); pre.id = 'dbg';
+        pre.textContent = 'viewport=' + w + ' scrollW=' + document.documentElement.scrollWidth + '\n' + out.slice(0, 25).join('\n');
+        document.body.appendChild(pre);
+      }, 1200);
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
