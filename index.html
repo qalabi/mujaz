@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>موجز — تقرير الشهر جاهز من ملف أرقامك</title>
+<meta name="description" content="ارفع ملف أرقام الشهر (Excel أو CSV) ويطلع لك تقرير شهري مرتب: الدخل والمصروفات والصافي، أكبر بنود المصروف، ومقارنة بالشهر السابق، جاهز للطباعة أو الإرسال. الملفات تُقرأ داخل متصفحك.">
+<link rel="canonical" href="https://qalabi.github.io/mujaz/">
+<meta name="theme-color" content="#101720">
+<meta property="og:title" content="موجز — تقرير الشهر جاهز من ملف أرقامك">
+<meta property="og:description" content="ارفع ملف أرقام الشهر ويطلع لك تقرير شهري مرتب جاهز للإرسال. الدخل والمصروفات والصافي، أكبر البنود، والمقارنة بالشهر السابق. بلا حساب، والملفات تُقرأ في المتصفح.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qalabi.github.io/mujaz/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="موجز">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Muwjaz","alternateName":"موجز","url":"https://qalabi.github.io/mujaz/","inLanguage":"ar","description":"Turns a month of spreadsheet figures into a finished monthly report: income, spending, net, largest categories and the comparison with the previous month. Files are read in the browser.","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="موجز">
+      <svg class="mark" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+        <rect x="3" y="5" width="34" height="30" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M9 25.5 L16 19 L21 23 L31 12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="31" cy="12.5" r="2.6" fill="currentColor"/>
+      </svg>
+      <span class="bname"><b data-t="brand">موجز</b><i data-t="brandSub">تقرير الشهر</i></span>
+    </a>
+    <div class="langsw" role="group" aria-label="Language">
+      <button type="button" class="lbtn on" data-lang="ar">ع</button>
+      <button type="button" class="lbtn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============================ start ============================ -->
+  <section id="view-start">
+    <div class="hero">
+      <h1 data-t="h1">تقرير الشهر جاهز قبل ما حد يطلبه منك</h1>
+      <p class="lede" data-t="lede">ارفع ملف أرقام الشهر — أي جدول فيه تاريخ ومبلغ — ويطلع لك تقرير شهري مرتب: الدخل، المصروفات، الصافي، أكبر البنود، والمقارنة بالشهر اللي قبله. جاهز للطباعة أو الإرسال.</p>
+    </div>
+
+    <div class="card build">
+      <div class="fields">
+        <label class="field">
+          <span data-t="fInst">اسم المؤسسة (يظهر على التقرير)</span>
+          <input id="instName" type="text" maxlength="60" data-ph="fInstPh" placeholder="مثال: مدرسة النور">
+        </label>
+        <label class="field">
+          <span data-t="fCur">العملة (اختياري)</span>
+          <input id="curName" type="text" maxlength="6" data-ph="fCurPh" placeholder="$ / ر.س / AED">
+        </label>
+      </div>
+
+      <div class="drops">
+        <div class="drop" id="dropMain" tabindex="0" role="button" aria-labelledby="dropMainTitle">
+          <input type="file" id="fileMain" accept=".xlsx,.xls,.csv,.txt" hidden>
+          <div class="dicon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+          </div>
+          <h3 id="dropMainTitle" data-t="dropMain">ملف الشهر</h3>
+          <p class="muted" data-t="dropMainSub">Excel أو CSV — التاريخ والمبلغ يكفيان. الملف يُقرأ داخل متصفحك.</p>
+          <p class="picked" id="pickedMain"></p>
+        </div>
+        <div class="drop small" id="dropPrev" tabindex="0" role="button" aria-labelledby="dropPrevTitle">
+          <input type="file" id="filePrev" accept=".xlsx,.xls,.csv,.txt" hidden>
+          <h3 id="dropPrevTitle" data-t="dropPrev">الشهر السابق (اختياري)</h3>
+          <p class="muted" data-t="dropPrevSub">ملف شهر تاني، لو ملفك الحالي فيه شهر واحد بس.</p>
+          <p class="picked" id="pickedPrev"></p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="btnBuild" type="button" data-t="btnBuild">أنشئ التقرير</button>
+        <button class="btn ghost" id="btnDemo" type="button" data-t="btnDemo">جرّب على ملف مثال</button>
+        <a class="btn link" href="samples/example-school.csv" download data-t="btnSample">نزّل ملف المثال</a>
+      </div>
+      <p class="privacy" data-t="privacy">لا يُرفع أي ملف إلى أي سيرفر: القراءة والحساب داخل متصفحك، ويختفي كل شيء لما تقفل الصفحة.</p>
+      <div class="err" id="errBox" role="alert" hidden></div>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h2 data-t="whatTitle">اللي يطلع لك</h2>
+        <ul class="ticks">
+          <li data-t="what1">صفحة واحدة فيها الدخل والمصروفات والصافي وهامش الربح.</li>
+          <li data-t="what2">أكبر بنود المصروف ونسبتها من الإجمالي، وترتيبها.</li>
+          <li data-t="what3">مقارنة بالشهر السابق: كل بند زاد ولا قلّ، وبكم.</li>
+          <li data-t="what4">رسم بياني للشهور اللي في ملفك، من غير أي رقم من برّه.</li>
+          <li data-t="what5">نسخة PDF بالطباعة، وجدول الأرقام تنزّله CSV.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h2 data-t="whoTitle">لمين</h2>
+        <ul class="plain">
+          <li data-t="who1">مدارس ومعاهد: رسوم، رواتب، مرافق، نقل.</li>
+          <li data-t="who2">عيادات ومراكز: كشوفات، إجراءات، مستلزمات، إيجار.</li>
+          <li data-t="who3">شركات ومتاجر صغيرة: مبيعات، تكلفة، مصروفات تشغيل.</li>
+          <li data-t="who4">جمعيات وفرق: تبرعات ومصروفات برامج.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="center" data-t="howTitle">إزاي تشتغل</h2>
+    <ol class="steps">
+      <li><b data-t="how1t">نزّل ملف المثال</b><span data-t="how1">شوف شكل الأعمدة المطلوب على أرقام مثال واضحة إنها مثال.</span></li>
+      <li><b data-t="how2t">ارفع ملف الشهر</b><span data-t="how2">xlsx أو csv، عربي أو إنجليزي، وأرقام عربية مقبولة.</span></li>
+      <li><b data-t="how3t">خُد التقرير</b><span data-t="how3">راجعه، غيّر الشهر من القائمة، واطبعه PDF أو نزّل الأرقام.</span></li>
+    </ol>
+
+    <div class="limits">
+      <h2 data-t="limTitle">اللي ما يعملهوش</h2>
+      <ul>
+        <li data-t="lim1">ما يحسبش ضرائب ولا يعمل قوائم مالية معتمدة، وما يبديش رأيًا في أداء المؤسسة.</li>
+        <li data-t="lim2">ما يخترعش رقم: لو الأرقام ناقصة أو صفوف ما اتقرتش، بيقولها في التقرير نفسه.</li>
+        <li data-t="lim3">ما يجمّعش صفوف الإجمالي مع التفاصيل، عشان ما يتحسبش مرتين.</li>
+      </ul>
+    </div>
+
+    <h2 class="center" data-t="faqTitle">أسئلة متكررة</h2>
+    <div class="faq">
+      <details><summary data-t="faq1q">محتاج أعمل حساب؟</summary><p data-t="faq1a">لا. الصفحة تفتح وتشتغل من غير تسجيل، ومن غير ما تدخل أي بيانات عنك.</p></details>
+      <details><summary data-t="faq2q">بياناتي بتترفع على سيرفر؟</summary><p data-t="faq2a">لا. الملف يتقرأ ويتحسب داخل المتصفح، وما يطلعش من جهازك.</p></details>
+      <details><summary data-t="faq3q">إيه شكل الملف المطلوب؟</summary><p data-t="faq3a">أي جدول فيه صف عناوين، وعمود تاريخ، وعمود مبلغ. ويفضّل كمان عمود تصنيف (بند المصروف) وعمود نوع (إيراد/مصروف). التقرير بيوريك الأعمدة اللي قراها.</p></details>
+      <details><summary data-t="faq4q">وإذا ملفي فيه شهر واحد بس؟</summary><p data-t="faq4a">التقرير يطلع عادي، وقسم المقارنة يظهر «لا يوجد شهر سابق في الملف» بدل ما يخترع مقارنة. لو عندك ملف الشهر السابق ارفعه في الخانة التانية.</p></details>
+      <details><summary data-t="faq5q">ينفع أرقام عربية وتواريخ بأشكال مختلفة؟</summary><p data-t="faq5a">ينفع: ١٢٣٤٫٥٠ و1,234.50 و1.234,50، وتواريخ مثل 2026-12-02 و02/12/2026 و«ديسمبر 2026» و«Dec 2026».</p></details>
+    </div>
+  </section>
+
+  <!-- ============================ report ============================ -->
+  <section id="view-report" hidden>
+    <div class="toolbar">
+      <div class="tleft">
+        <button class="btn ghost" id="btnBack" type="button" data-t="btnBack">تقرير جديد</button>
+        <label class="sel"><span data-t="selMonth">الشهر</span><select id="selMonth"></select></label>
+      </div>
+      <div class="tright">
+        <button class="btn primary" id="btnPrint" type="button" data-t="btnPrint">طباعة / PDF</button>
+        <button class="btn ghost" id="btnCsv" type="button" data-t="btnCsv">تنزيل الأرقام CSV</button>
+      </div>
+    </div>
+
+    <article class="paper" id="paper" dir="rtl">
+      <!-- filled by app.js -->
+    </article>
+
+    <p class="after" data-t="afterNote">التقرير مبني على الملف اللي رفعته بس. لو راجعت الملف وغيّرت أرقام، ارفعه تاني ويطلع تقرير جديد.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span data-t="footLeft">موجز — تقرير شهري من ملف أرقامك.</span>
+    <span data-t="footRight">كل الأرقام محسوبة من الملف داخل المتصفح. لا رقم مقدَّر.</span>
+  </div>
+</footer>
+
+<script src="xlsx.full.min.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

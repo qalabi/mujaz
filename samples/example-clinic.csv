@@ -1,0 +1,31 @@
+﻿Date,Description,Category,Type,Amount
+2026-12-03,Consultations - week 1,Consultations,Income,5200
+2026-12-10,Consultations - week 2,Consultations,Income,4950
+2026-12-17,Consultations - week 3,Consultations,Income,5480
+2026-12-24,Consultations - week 4,Consultations,Income,4760
+2026-12-06,Dental procedures - implants,Procedures,Income,9400
+2026-12-13,Dental procedures - crowns,Procedures,Income,3900
+2026-12-20,Lab work billed to patients,Lab,Income,1750
+2026-12-01,Salaries - clinical staff,Salaries,Expense,12800
+2026-12-01,Salaries - reception and admin,Salaries,Expense,3600
+2026-12-02,Rent - December,Rent,Expense,5200
+2026-12-04,Electricity,Utilities,Expense,880
+2026-12-04,Water,Utilities,Expense,190
+2026-12-05,Dental supplies - consumables,Supplies,Expense,2450
+2026-12-09,Sterilisation service,Services,Expense,620
+2026-12-11,Lab reagents,Supplies,Expense,1180
+2026-12-15,Equipment repair - chair 2,Maintenance,Expense,940
+2026-12-18,Software subscription - records,Software,Expense,210
+2026-12-22,Waste disposal contract,Services,Expense,480
+2026-12-28,Local advertising,Marketing,Expense,700
+2026-11-03,Consultations - November,Consultations,Income,14900
+2026-11-09,Dental procedures - November,Procedures,Income,8600
+2026-11-20,Lab work billed to patients,Lab,Income,1400
+2026-11-01,Salaries - clinical staff,Salaries,Expense,12800
+2026-11-01,Salaries - reception and admin,Salaries,Expense,3600
+2026-11-02,Rent - November,Rent,Expense,5200
+2026-11-04,Electricity,Utilities,Expense,920
+2026-11-04,Water,Utilities,Expense,175
+2026-11-08,Dental supplies - consumables,Supplies,Expense,2050
+2026-11-16,Equipment repair - autoclave,Maintenance,Expense,1450
+2026-11-18,Software subscription - records,Software,Expense,210
