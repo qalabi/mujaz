@@ -34,7 +34,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,'IBM Plex Sans Arabic',Arial,sans-serif;
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
   line-height:1.7;
 }
 a{color:inherit}
